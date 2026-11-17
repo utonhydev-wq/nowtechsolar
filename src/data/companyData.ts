@@ -18,11 +18,9 @@ export const COMPANY_INFO = {
   whatsappUrl: "https://wa.me/5581979107841?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre energia solar e solicitar um orçamento com a NowTech. ☀️⚡"),
   quotePhones: [
     { number: "81979107841", raw: "5581979107841", formatted: "(81) 97910-7841" },
-    { number: "81985664169", raw: "5581985664169", formatted: "(81) 98566-4169" },
   ],
   quoteWhatsAppLinks: [
     "https://wa.me/5581979107841?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre energia solar e solicitar um orçamento com a NowTech. ☀️⚡"),
-    "https://wa.me/5581985664169?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre energia solar e solicitar um orçamento com a NowTech. ☀️⚡"),
   ],
   centralAtendimentoWhatsAppUrl: "https://wa.me/5581996013352?text=" + encodeURIComponent("Olá! Gostaria de falar com a Central de Atendimento da NowTech Solar. ☀️⚡"),
   defaultWhatsAppMessage: "Olá! Vi a NowTech Energia Solar pelo Instagram e gostaria de saber mais sobre energia solar e solicitar um orçamento. ☀️⚡",
@@ -230,18 +228,17 @@ export const COMPANY_INFO = {
 };
 
 /**
- * Returns randomly one of the two official WhatsApp quote phones:
+ * Returns the official WhatsApp quote phone:
  * Telefone 1: 81979107841 (5581979107841)
- * Telefone 2: 81985664169 (5581985664169)
  */
 export const getRandomQuotePhone = (): string => {
-  const phones = ["5581979107841", "5581985664169"];
-  return phones[Math.floor(Math.random() * phones.length)];
+  const phones = ["5581979107841"];
+  return phones[0];
 };
 
 /**
- * Generates randomly a WhatsApp link to one of the two quote numbers
- * (telefone 1: 81979107841 ou telefone 2: 81985664169)
+ * Generates the WhatsApp link to the quote number
+ * (telefone 1: 81979107841)
  */
 export const getRandomQuoteWhatsAppUrl = (customText?: string): string => {
   const phone = getRandomQuotePhone();

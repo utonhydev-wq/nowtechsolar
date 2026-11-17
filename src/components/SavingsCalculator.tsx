@@ -47,7 +47,7 @@ export const SavingsCalculator: React.FC = () => {
       `• *Economia em 25 anos:* ~R$ ${twentyFiveYearSavings.toLocaleString('pt-BR')}\n\n` +
       `Gostaria de solicitar um projeto personalizado com essa economia!`;
 
-    // Sorteia aleatoriamente um dos dois telefones do "Solicitar Orçamento" (81979107841 ou 81985664169)
+    // Utiliza o telefone oficial do "Solicitar Orçamento" (81979107841)
     const phone = getRandomQuotePhone();
     return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   };
