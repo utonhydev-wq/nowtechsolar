@@ -126,7 +126,7 @@ export const HowItWorksSection: React.FC = () => {
                     Etapa {item.step}
                   </span>
                 </div>
-                <h4 className="text-base font-bold text-slate-900 mb-2">{item.title}</h4>
+                <h3 className="text-base font-bold text-slate-900 mb-2">{item.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.description}</p>
               </div>
             ))}

@@ -2,7 +2,15 @@ import React from 'react';
 import { COMPANY_INFO } from '../data/companyData';
 import { MapPin, Phone, Mail, ArrowUpRight, Clock, Navigation } from 'lucide-react';
 
-export const LocationSection: React.FC = () => {
+interface LocationSectionProps {
+  onNavigate?: (path: string, e?: React.MouseEvent<HTMLAnchorElement>) => void;
+  showPageLink?: boolean;
+}
+
+export const LocationSection: React.FC<LocationSectionProps> = ({
+  onNavigate,
+  showPageLink = true,
+}) => {
   return (
     <section id="contato" className="py-16 sm:py-24 px-4 bg-slate-50 relative">
       <div className="max-w-5xl mx-auto">
@@ -112,7 +120,7 @@ export const LocationSection: React.FC = () => {
               <Navigation className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-white">Traçar Rota no Google Maps</h4>
+              <h3 className="text-lg font-bold text-white">Traçar Rota no Google Maps</h3>
               <p className="text-xs sm:text-sm text-slate-300">
                 Av. Barreto de Menezes, 865 - Guararapes, Jaboatão dos Guararapes - PE
               </p>
@@ -130,6 +138,19 @@ export const LocationSection: React.FC = () => {
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
+
+        {showPageLink && (
+          <div className="mt-8 text-center">
+            <a
+              href="/contato-e-orcamento"
+              onClick={(e) => onNavigate?.('/contato-e-orcamento', e)}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-800 hover:text-orange-600 transition-colors"
+            >
+              <span>Acessar página completa de Contato e Orçamento</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

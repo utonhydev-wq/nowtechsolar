@@ -3,7 +3,11 @@ import { COMPANY_INFO, getRandomQuoteWhatsAppUrl } from '../data/companyData';
 import { Home, Building2, Zap, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PostsCarousel } from './PostsCarousel';
 
-export const ServicesSection: React.FC = () => {
+interface ServicesSectionProps {
+  onNavigate?: (path: string, e?: React.MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) => {
   const getIcon = (name: string) => {
     switch (name) {
       case 'Home':
@@ -36,7 +40,7 @@ export const ServicesSection: React.FC = () => {
             NOSSAS SOLUÇÕES
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-            Aproveitando o poder do sol para levar sustentabilidade, economia real e suprimentos elétricos de alto padrão.
+            Instalação de sistemas fotovoltaicos em Recife, Jaboatão dos Guararapes e Pernambuco com alto padrão de engenharia e materiais elétricos certificados.
           </p>
         </div>
 
@@ -91,20 +95,30 @@ export const ServicesSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Action Button */}
-              <a
-                href={getWhatsAppServiceUrl(service.title)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] group/btn ${
-                  index === 0
-                    ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-500/20 hover:shadow-lg hover:shadow-orange-500/30'
-                    : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm hover:shadow-md'
-                }`}
-              >
-                <span>Solicitar Orçamento</span>
-                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </a>
+              {/* Action Buttons */}
+              <div className="space-y-2.5">
+                <a
+                  href={getWhatsAppServiceUrl(service.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] group/btn ${
+                    index === 0
+                      ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-500/20 hover:shadow-lg hover:shadow-orange-500/30'
+                      : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm hover:shadow-md'
+                  }`}
+                >
+                  <span>Solicitar Orçamento</span>
+                  <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                </a>
+                <a
+                  href={service.pagePath}
+                  onClick={(e) => onNavigate?.(service.pagePath, e)}
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-bold text-sky-800 hover:text-orange-600 transition-colors"
+                >
+                  <span>Saiba mais sobre esta solução</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           ))}
         </div>

@@ -14,25 +14,25 @@ const POSTS: PostItem[] = [
     id: 1,
     src: '/posts/post_1.jpg',
     fallbackSrc: 'https://i.postimg.cc/fyDL1MF0/nowtechsolar-1761591525-3752824171211645765-49900550983.jpg',
-    alt: 'Post 1 NowTech Solar - Energia Solar Inteligente'
+    alt: 'Instalação de sistema fotovoltaico pela NowTech Solar em Pernambuco'
   },
   {
     id: 2,
     src: '/posts/post_2.jpg',
     fallbackSrc: 'https://i.postimg.cc/zD7XVZ6T/nowtechsolar-1770215976-3825169452200001437-49900550983.jpg',
-    alt: 'Post 2 NowTech Solar - Economia e Sustentabilidade'
+    alt: 'Economia na conta de energia com energia solar em Recife e Jaboatão dos Guararapes'
   },
   {
     id: 3,
     src: '/posts/post_3.jpg',
     fallbackSrc: 'https://i.postimg.cc/dt71XNNx/nowtechsolar-1777299410-3884591464559023415-49900550983.jpg',
-    alt: 'Post 3 NowTech Solar - Projetos e Homologação'
+    alt: 'Projeto e homologação de painéis solares NowTech Solar para empresas e residências'
   },
   {
     id: 4,
     src: '/posts/post_4.jpg',
     fallbackSrc: 'https://i.postimg.cc/dVkqH71j/nowtechsolar-1758561818-3727409151447328428-49900550983.jpg',
-    alt: 'Post 4 NowTech Solar - Soluções Fotovoltaicas'
+    alt: 'Soluções fotovoltaicas comerciais, industriais e residenciais da NowTech Solar'
   }
 ];
 
@@ -132,6 +132,10 @@ export const PostsCarousel: React.FC = () => {
                 <img
                   src={post.src}
                   alt={post.alt}
+                  width={800}
+                  height={1000}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
                   onError={(e) => {
                     // Fallback to external url if local file fails
                     const target = e.currentTarget;

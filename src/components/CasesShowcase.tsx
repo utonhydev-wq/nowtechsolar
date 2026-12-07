@@ -2,7 +2,15 @@ import React, { useState } from 'react';
 import { COMPANY_INFO } from '../data/companyData';
 import { Sun, CheckCircle2, Shield, Zap, Sparkles, Building, Home, Factory } from 'lucide-react';
 
-export const CasesShowcase: React.FC = () => {
+interface CasesShowcaseProps {
+  onNavigate?: (path: string, e?: React.MouseEvent<HTMLAnchorElement>) => void;
+  showPageLink?: boolean;
+}
+
+export const CasesShowcase: React.FC<CasesShowcaseProps> = ({
+  onNavigate,
+  showPageLink = true,
+}) => {
   const [activeFilter, setActiveFilter] = useState<'todos' | 'residencial' | 'comercial' | 'equipamentos'>('todos');
 
   const cases = [
@@ -116,9 +124,9 @@ export const CasesShowcase: React.FC = () => {
                   </div>
 
                   <div className="relative z-10">
-                    <div className="text-lg font-bold text-white mb-1">
+                    <h3 className="text-lg font-bold text-white mb-1">
                       {item.title}
-                    </div>
+                    </h3>
                     <div className="text-xs text-slate-300">
                       Eficiência Energética & Durabilidade Máxima
                     </div>
@@ -155,6 +163,19 @@ export const CasesShowcase: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {showPageLink && (
+          <div className="mt-10 text-center">
+            <a
+              href="/projetos-e-instalacoes"
+              onClick={(e) => onNavigate?.('/projetos-e-instalacoes', e)}
+              className="inline-flex items-center gap-2 text-sm font-bold text-sky-800 hover:text-orange-600 transition-colors"
+            >
+              <span>Ver página completa de Projetos e Instalações Fotovoltaicas</span>
+              <span>→</span>
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

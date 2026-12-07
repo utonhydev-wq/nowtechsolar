@@ -6,7 +6,7 @@ export const COMPANY_INFO = {
   name: "NOWTECH ENERGIA SOLAR",
   tagline: "Soluções Inteligentes em Energia Solar",
   slogan: "ENERGIA SOLAR PARA UM FUTURO MAIS INTELIGENTE",
-  heroSubtitle: "Economize na sua conta de energia e invista em uma solução sustentável para sua casa ou empresa.",
+  heroSubtitle: "Economize na sua conta de energia em Recife, Jaboatão dos Guararapes e Pernambuco com soluções sustentáveis para sua casa ou empresa.",
   logoUrl: "/nowtech_logo_original.png",
   logoTriangleUrl: "/logo_triangulo_nowtech.png",
   logoHorizontalDarkUrl: "/nowtech_logo_horizontal.png",
@@ -57,8 +57,9 @@ export const COMPANY_INFO = {
       number: "01",
       title: "Instalação Residencial de Painéis Solares",
       subtitle: "Para sua residência",
-      description: "Soluções inteligentes para quem deseja economizar e valorizar sua casa com sustentabilidade.",
+      description: "Instalação de sistemas fotovoltaicos para quem deseja economizar em Recife, Jaboatão dos Guararapes e todo o estado com sustentabilidade.",
       icon: "Home",
+      pagePath: "/solucoes-residenciais",
       benefits: ["Economia de até 95% na conta de luz", "Valorização imediata do imóvel", "Sistema silencioso e sem dor de cabeça"]
     },
     {
@@ -66,17 +67,19 @@ export const COMPANY_INFO = {
       number: "02",
       title: "Sistemas Solares para Empresas e Indústrias",
       subtitle: "Para comércios e fábricas",
-      description: "Reduza os custos operacionais da sua empresa e promova uma imagem sustentável perante clientes e parceiros.",
+      description: "Energia solar comercial e industrial para supermercados, restaurantes, frigoríficos, galpões e empresas reduzirem custos operacionais.",
       icon: "Building2",
-      benefits: ["Redução direta do custo fixo operacional", "Previsibilidade orçamentária a longo prazo", "Certificação de sustentabilidade corporativa"]
+      pagePath: "/solucoes-comerciais",
+      benefits: ["Redução direta do custo fixo operacional", "Previsibilidade orçamentária a longo prazo", "Posicionamento sustentável corporativo"]
     },
     {
       id: "distribuicao",
       number: "03",
-      title: "Fornecimento de Materiais Elétricos",
-      subtitle: "Para integradores e instaladores",
-      description: "Além das soluções completas em energia solar, a Now Tech Solar também atua como fornecedora de materiais elétricos voltados para integradores e instaladores.",
+      title: "Energia Solar Industrial & Materiais Elétricos",
+      subtitle: "Indústria, integradores e instaladores",
+      description: "Projetos industriais de alta demanda e fornecimento de materiais elétricos certificados para integradores e instaladores em Pernambuco.",
       icon: "Zap",
+      pagePath: "/solucoes-industriais",
       benefits: ["Componentes elétricos de alta qualidade", "Suporte técnico para integradores parceiros", "Pronta entrega com garantia de procedência"]
     }
   ],

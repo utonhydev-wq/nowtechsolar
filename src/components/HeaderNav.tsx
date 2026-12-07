@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { COMPANY_INFO, getRandomQuoteWhatsAppUrl } from '../data/companyData';
+import { getRandomQuoteWhatsAppUrl } from '../data/companyData';
 import { Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
-import headerLogo from '../assets/images/image_49dff514-d49b-452e-8430-d6cc798cd235.png';
 
 interface HeaderNavProps {
   onOpenDeck: () => void;
+  currentPath?: string;
+  onNavigate?: (path: string, e?: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenDeck }) => {
+export const HeaderNav: React.FC<HeaderNavProps> = ({
+  onOpenDeck,
+  currentPath = '/',
+  onNavigate,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -20,13 +25,26 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenDeck }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Soluções', href: '#solucoes' },
-    { label: 'Benefícios', href: '#beneficios' },
-    { label: 'Como Funciona', href: '#como-funciona' },
-    { label: 'Simulador', href: '#simulador' },
-    { label: 'Sobre', href: '#sobre' },
-    { label: 'Contato', href: '#contato' },
+    { label: 'Comercial', href: '/solucoes-comerciais' },
+    { label: 'Industrial', href: '/solucoes-industriais' },
+    { label: 'Residencial', href: '/solucoes-residenciais' },
+    { label: 'Projetos', href: '/projetos-e-instalacoes' },
+    { label: 'Sobre', href: '/sobre-a-nowtech' },
+    { label: 'Contato', href: '/contato-e-orcamento' },
   ];
+
+  const handleLinkClick = (
+    href: string,
+    e: React.MouseEvent<HTMLAnchorElement>,
+    closeMobile = false
+  ) => {
+    if (closeMobile) {
+      setMobileMenuOpen(false);
+    }
+    if (onNavigate) {
+      onNavigate(href, e);
+    }
+  };
 
   return (
     <header
@@ -38,12 +56,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenDeck }) => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Zone 1: Brand Wordmark & Logo */}
-        <a href="#" className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg p-1">
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick('/', e)}
+          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg p-1"
+        >
           <img
-            src={headerLogo}
-            alt="NowTech Energia Solar"
+            src="/image_49dff514-d49b-452e-8430-d6cc798cd235.png"
+            alt="NowTech Energia Solar - Empresa de Energia Solar em Pernambuco"
             width={40}
             height={40}
+            decoding="async"
+            fetchPriority="high"
             className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105 drop-shadow-md"
             referrerPolicy="no-referrer"
           />
@@ -58,16 +82,28 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenDeck }) => {
         </a>
 
         {/* Zone 2: Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="hover:text-orange-400 transition-colors duration-150 py-1"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav
+          aria-label="Navegação principal"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-200"
+        >
+          {navLinks.map((link) => {
+            const isActive = currentPath === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleLinkClick(link.href, e)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`transition-colors duration-150 py-1 ${
+                  isActive
+                    ? 'text-orange-400 font-semibold'
+                    : 'hover:text-orange-400'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <button
             onClick={onOpenDeck}
             className="text-xs font-semibold text-sky-300 hover:text-white bg-sky-950/70 hover:bg-sky-900/80 border border-sky-600/50 hover:border-sky-400 px-3 py-1.5 rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
@@ -98,6 +134,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenDeck }) => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 text-slate-300 hover:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
             aria-label="Menu principal"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -107,12 +144,19 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenDeck }) => {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-slate-900/98 border-b border-sky-900/60 backdrop-blur-xl px-4 py-5 shadow-2xl animate-in slide-in-from-top duration-200">
-          <nav className="flex flex-col gap-3">
+          <nav aria-label="Menu mobile" className="flex flex-col gap-3">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick('/', e, true)}
+              className="px-3 py-2 text-base font-medium text-slate-200 hover:text-orange-400 hover:bg-slate-800/60 rounded-lg transition-colors"
+            >
+              Início
+            </a>
             {navLinks.map((link) => (
               <a
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => handleLinkClick(link.href, e, true)}
                 className="px-3 py-2 text-base font-medium text-slate-200 hover:text-orange-400 hover:bg-slate-800/60 rounded-lg transition-colors"
               >
                 {link.label}

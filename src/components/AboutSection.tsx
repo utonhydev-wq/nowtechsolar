@@ -4,9 +4,10 @@ import { Eye, Target, Users, MapPin, Sparkles, Award, ShieldCheck, ChevronRight 
 
 interface AboutSectionProps {
   onOpenDeck: () => void;
+  onNavigate?: (path: string, e?: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenDeck }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenDeck, onNavigate }) => {
   return (
     <section id="sobre" className="py-16 sm:py-24 px-4 bg-white relative">
       <div className="max-w-5xl mx-auto">
@@ -42,13 +43,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenDeck }) => {
               {COMPANY_INFO.introduction.objective}
             </p>
 
-            <button
-              onClick={onOpenDeck}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-sky-800/80 hover:bg-sky-700 px-4 py-2.5 rounded-xl border border-sky-600/50 transition-colors"
-            >
-              <span>Ver Apresentação Comercial Oficial</span>
-              <ChevronRight className="w-4 h-4 text-orange-400" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={onOpenDeck}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-sky-800/80 hover:bg-sky-700 px-4 py-2.5 rounded-xl border border-sky-600/50 transition-colors"
+              >
+                <span>Ver Apresentação Comercial Oficial</span>
+                <ChevronRight className="w-4 h-4 text-orange-400" />
+              </button>
+              <a
+                href="/sobre-a-nowtech"
+                onClick={(e) => onNavigate?.('/sobre-a-nowtech', e)}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-orange-300 hover:text-orange-200 px-3 py-2 transition-colors"
+              >
+                <span>Conhecer mais sobre a NowTech Solar</span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
 
